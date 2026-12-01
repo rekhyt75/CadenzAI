@@ -35,6 +35,8 @@ Un unico file SQLite (`data/<app>.db`, i valori predefiniti di `PRAGMA` vanno be
 | `ref_power_age` | `duration_s, sex, age_band` | `low10, mean, top10, source, url` |
 | `bikes` | `id` | `name` (univoco), `kind` (`mtb`, `gravel`, `strada`/strada, `rulli`/indoor, `altro`), `status` (`attiva`/`in_vendita`/`venduta`), `bought_on, sold_on, price, list_price, sold_price, notes, color_slot` (1–8, **fisso per ogni bici per sempre**) |
 | `components` | `id` | `bike, kind, label, model, source, installed_on, removed_on, price, vendor, threshold_km, threshold_h, threshold_elev, threshold_days, notes, is_upgrade, upgrade_value, original` |
+| `component_periods` | `id` | `component_id, from_date, to_date` (ultimo giorno di uso, vuoto = montato adesso) |
+| `heat_cells` | `activity_id, cell_lat, cell_lon` | le celle della griglia (circa 45 × 40 m, come indici interi) attraversate da ogni uscita, una volta per uscita; `heat_done` elenca le uscite già elaborate; `heat_rides(activity_id, day, km, source)` ne riassume giorno e km, con `source` = `app` o `export` (uscite precedenti all'app, recuperate dall'esportazione solo per la mappa) |
 | `pauses` | `start` | `end, reason, note, manual` (si salvano solo le annotazioni dell'utente; le pause automatiche sono calcolate) |
 | `meta` | `key` | chiave/valore libero |
 

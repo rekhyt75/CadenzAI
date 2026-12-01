@@ -8,7 +8,7 @@ Una barra laterale a sinistra con **quattro aree comprimibili** (stato ricordato
 |---|---|---|
 | **Statistiche generali** | Fisiologia · Volume e zone · Profilo del ciclista · Efficienza cardiovascolare · Power Analytics · Carico di allenamento · Cadenza e coppia · Salite · Evoluzione · Correlazioni · Recupero · Stress e sonno | sì |
 | | Coach · Qualità dei dati | no (finestre fisse) |
-| **Calendario** | Calendario · Uscite da abbinare · Pause e motivi | no |
+| **Calendario** | Calendario · Heatmap · Uscite da abbinare · Pause e motivi | no |
 | **Singola uscita** | Dettaglio uscita · Esplora le attività | no / sì |
 | **Officina** | Parco Bici · Componenti e usura | parco sì / componenti no |
 
@@ -59,6 +59,15 @@ Vedi `04` §13–14.
 
 ### 2.12 Calendario
 Griglia mensile (si parte dal lunedì) con navigazione (precedente/successivo/oggi) e un riepilogo del mese (uscite, km, ore, TSS). Ogni uscita è un'etichetta colorata (colore = bici) che mostra km · ore e TSS (o "senza potenza"), con link al suo dettaglio. I giorni di pausa sono tratteggiati, con "Pausa: <motivo>" sul primo giorno. Una **colonna del totale settimanale** (km, ore, TSS). Legenda dei colori delle bici. Nascondi la colonna della settimana sugli schermi stretti.
+
+### 2.12b Heatmap
+Una mappa di **tutto lo storico conservato** (ignora il filtro del periodo) su tessere OpenStreetMap (Leaflet, con un selettore dei livelli: standard, CyclOSM, OpenTopoMap, le stesse regole di attribuzione della mappa del percorso). Il colore dice per quante **uscite diverse** sei passato da ogni punto, dal blu (una) al rosso (il più frequente), su scala logaritmica per impostazione predefinita (quella lineare è un'opzione) così i percorsi rari restano visibili. Regole da riprodurre:
+
+- **Un conteggio per uscita e per cella**: una sosta lunga non pesa più di un passaggio. Celle di circa 45 × 40 m, calcolate **una volta per uscita durante la sincronizzazione** e conservate nel database (`heat_cells`); l'endpoint `heatmap` si limita a leggere, perché un percorso di lettura non deve scrivere.
+- **Disegna ogni cella con il colore del suo conteggio, le più frequenti sopra** (ordina per conteggio). Non sommare macchie sfumate per colorare la somma: a poco zoom le celle vicine si accumulano e anche un'uscita fatta una volta sola diventa rossa.
+- Il raggio segue lo zoom (in metri per pixel), con un'opzione piccola, media e grande; pulsanti per la zona principale (le celle usate da almeno un quinto delle uscite della cella più frequentata) e per tutto lo storico; una riga che dice quante uscite passano sotto il mouse; la rotella scorre la pagina finché l'utente non clicca sulla mappa.
+- **Uscite precedenti, solo per la mappa:** l'app non importa lo storico precedente al misuratore di potenza, ma l'esportazione dei dati di Garmin contiene le uscite più vecchie con il GPS. Recupera i loro tracciati nella stessa tabella delle celle (`heat_cells`) senza importarle come uscite, così non entrano nelle statistiche, nelle liste né nel calendario: abbina ogni file FIT all'uscita per orario di inizio (entro 10 minuti, accoppiamento univoco), leggi i file in memoria e non usare mai i nomi dentro l'archivio. Di' quante vengono dall'esportazione.
+- Di' quante uscite, quanti chilometri e quali date copre, e che le tessere rivelano solo la zona guardata.
 
 ### 2.13 Dettaglio uscita
 **Cinque schede dentro la pagina** (non schede del browser né indirizzi separati), in una barra sotto l'intestazione fissa così resta sempre in vista: *Panoramica* (riquadri KPI, grafici sincronizzati, la bici dell'uscita), *Percorso e salite*, *Pedalata* (coppia contro cadenza a sinistra, Power phase a destra, su due colonne), *Zone e sforzi* (zone di potenza e di frequenza cardiaca, migliori sforzi, disaccoppiamento aerobico) e *Giri*. Si disegna solo la scheda attiva (la mappa deve essere visibile quando viene creata); la scheda scelta viene ricordata e resta passando all'uscita precedente o successiva; le frecce della tastiera spostano tra le schede. Lo scopo è tenere ogni scheda entro circa una schermata.

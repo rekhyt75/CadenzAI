@@ -7,7 +7,7 @@ App FastAPI servita da Uvicorn su `127.0.0.1:<port>` (predefinita 8765), con lo 
 **Convenzioni dell'API**
 
 - Tutti gli endpoint dei dati sono `GET /api/...` e accettano `period` ∈ `all | 2y | 1y | 6m | 3m | 1m` (predefinito `6m`); qualsiasi altro valore → **HTTP 400**. Uscita sconosciuta → **404** con un messaggio.
-- Endpoint: `meta, sync (GET/POST), overview, power, radar, ride/{id} (0 = latest), quadrant, decoupling, compare, recovery, correlations, climbs, equipment, nobike (rides to match), coach, quality, activities, bikes (CRUD), activities/{id}/bike, components (CRUD), pauses (GET/POST/DELETE)`.
+- Endpoint: `meta, sync (GET/POST), overview, power, radar, ride/{id} (0 = latest), quadrant, heatmap, decoupling, compare, recovery, correlations, climbs, equipment, nobike (rides to match), coach, quality, activities, bikes (CRUD), activities/{id}/bike, components (CRUD), pauses (GET/POST/DELETE)`.
 - **Ogni endpoint deve restituire JSON.** Poiché una route catch-all di file statici serve `index.html` per i percorsi sconosciuti, un endpoint cancellato per errore restituisce in silenzio HTML e la pagina resta bloccata su "Caricamento...". Dopo **ogni** modifica al backend esegui uno smoke test che chiami ogni endpoint e interpreti la risposta come JSON.
 - Modelli Pydantic per i body; restituisci `{ "ok": true }` per le mutazioni; per le richieste non valide invia il messaggio del server in `detail` (la UI lo mostra).
 

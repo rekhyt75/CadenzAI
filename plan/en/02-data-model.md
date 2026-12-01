@@ -35,6 +35,8 @@ One SQLite file (`data/<app>.db`, `PRAGMA` defaults are fine) plus the original 
 | `ref_power_age` | `duration_s, sex, age_band` | `low10, mean, top10, source, url` |
 | `bikes` | `id` | `name` (unique), `kind` (`mtb`, `gravel`, `strada`/road, `rulli`/indoor, `altro`), `status` (`attiva`/`in_vendita`/`venduta`), `bought_on, sold_on, price, list_price, sold_price, notes, color_slot` (1–8, **fixed per bike forever**) |
 | `components` | `id` | `bike, kind, label, model, source, installed_on, removed_on, price, vendor, threshold_km, threshold_h, threshold_elev, threshold_days, notes, is_upgrade, upgrade_value, original` |
+| `component_periods` | `id` | `component_id, from_date, to_date` (last day of use, empty = mounted now) |
+| `heat_cells` | `activity_id, cell_lat, cell_lon` | the grid cells (about 45 × 40 m, as integer indexes) crossed by each ride, once per ride; `heat_done` lists the rides already processed; `heat_rides(activity_id, day, km, source)` summarises day and km, with `source` = `app` or `export` (rides older than the app, recovered from the export for the map only) |
 | `pauses` | `start` | `end, reason, note, manual` (only user annotations are stored; automatic pauses are computed) |
 | `meta` | `key` | free key/value |
 

@@ -47,7 +47,7 @@ When the user names a bike model, look up the **manufacturer's spec sheet** and 
 
 ### 4.3 Thresholds are estimates
 
-Offer a template of **indicative** thresholds (state that they are **not manufacturer data**) and let the user edit them. Reference values used by the reference build: chain 2 500 km, cassette 7 500 km, chainring 10 000 km, front pads 1 800 km, rear pads 2 800 km, front disc 8 000 km, rear disc 10 000 km, front tyre 3 000 km, rear tyre 2 200 km (light XC rubber), sealant 90 days, front fluid 540 days, rear fluid 730 days, fork lower-leg service **100 h or 365 days** (whichever first), fork full service 730 days, shock air service 100 h or 365 days, shock full service 730 days. Cite where intervals come from and how weak the source is (e.g. an old manufacturer table plus a dealer's page); the first version of the reference build guessed 50 h for suspension and produced an alarm after six weeks: avoid unsupported figures.
+Offer a template of **indicative** thresholds (state that they are **not manufacturer data**) and let the user edit them. Reference values used by the reference build: chain 2 500 km, cassette 7 500 km, chainring 10 000 km, front pads 1 800 km, rear pads 2 800 km, front disc 8 000 km, rear disc 10 000 km, front tyre 4 400 km, rear tyre 2 200 km (light XC rubber; on a mountain bike the front tyre wears much less than the rear, about half as fast in the user's experience, so give it a clearly higher threshold), sealant 90 days, front fluid 540 days, rear fluid 730 days, fork lower-leg service **100 h or 365 days** (whichever first), fork full service 730 days, shock air service 100 h or 365 days, shock full service 730 days. Cite where intervals come from and how weak the source is (e.g. an old manufacturer table plus a dealer's page); the first version of the reference build guessed 50 h for suspension and produced an alarm after six weeks: avoid unsupported figures.
 
 ### 4.4 Two wear indicators
 
@@ -88,6 +88,15 @@ A component is "watch" at **≥ 80 %** and "over" at **≥ 100 %** of the **high
 - **Removing a component asks what to do** (button "Remove"): *replaced* (it stays in the maintenance history with its date; it no longer counts for alerts or resale, and its cost stays in the total cost) or *delete for good* (a test or a mistake: it disappears and its price leaves the total cost). A replaced part offers only "Put back" and "Delete".
 - An **"Edit" modal** per component (model, install date, price, vendor, "is an upgrade" tick and added value (`is_upgrade`, `upgrade_value`), thresholds, notes, mark removed, delete with confirmation).
 - Updating happens automatically: wear is **computed at request time** from the rides of the bike since installation, so a new ride (or a corrected bike assignment) is reflected immediately. **Test:** remove one ride → numbers drop; re-sync → they return exactly.
+
+### 4.7 Swappable components (seasonal tyres, wheelsets)
+A component is not "installed from … to …": it has **mounting periods** (table `component_periods`: first and last day of use, last day empty = mounted now). Wear, distance, hours, climbing and days count **only the rides of those periods**, so a winter tyre does not age while the summer one is on the bike, and the other way round. Rules to reproduce:
+
+- **States:** *mounted* (an open period, or no period yet), *in storage* (it has periods but none open) and *replaced* (`removed_on`, history). Only mounted components raise wear alerts and lower the resale value of the bike; the cost of those in storage stays in the total cost.
+- **The day of the swap counts for the new component:** the old one's last day is the day before. Dates are dates, not times: a ride made before the swap on the same day goes to the new one, and the page must say so.
+- **`mount`** puts a component on the bike from a date and asks what to do with the one that occupies the same place (same bike and same type): put it in storage, mark it as replaced, or leave it mounted (for parts that come in twos). The same choice is asked when a new component is added with a mounting date. **`unmount`** sends a component to storage. Refuse a date before the last use and a part that is already mounted.
+- **In the page** the components in storage are listed **inside the entry of the one mounted in their place**, with their accumulated wear and a "Mount" button; a place with nothing mounted gets a line of its own.
+- **Migrating an older database:** one period per component, from its mounting date to the day before its replacement; the numbers must not change (compare before and after).
 
 ## 5. Bike value: four distinct figures
 

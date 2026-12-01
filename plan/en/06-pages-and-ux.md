@@ -8,7 +8,7 @@ A left sidebar with **four collapsible areas** (state remembered; the area of th
 |---|---|---|
 | **General statistics** | Physiology · Volume and zones · Rider profile · Cardiovascular efficiency · Power analytics · Training load · Cadence and torque · Climbs · Evolution · Correlations · Recovery · Stress and sleep | yes |
 | | Coach · Data quality | no (fixed windows) |
-| **Calendar** | Calendar · Rides to match · Pauses and reasons | no |
+| **Calendar** | Calendar · Heatmap · Rides to match · Pauses and reasons | no |
 | **Single ride** | Ride detail · Browse activities | no / yes |
 | **Workshop** | Bike fleet · Components and wear | fleet yes / components no |
 
@@ -59,6 +59,15 @@ See `04` §13–14.
 
 ### 2.12 Calendar
 Month grid (Monday first) with navigation (previous/next/today) and a month summary (rides, km, hours, TSS). Each ride is a coloured chip (colour = bike) showing km · hours and TSS (or "no power"), linking to its detail. Pause days are hatched, with "Pause: <reason>" on the first day. A **week-total column** (km, hours, TSS). Legend of bike colours. Hide the week column on narrow screens.
+
+### 2.12b Heatmap
+A map of **the whole stored history** (it ignores the period filter) on OpenStreetMap tiles (Leaflet, with a layer switcher: standard, CyclOSM, OpenTopoMap, the same attribution rules as the route map). The colour says through how many **different rides** you passed each point, from blue (one) to red (the most frequent), on a logarithmic scale by default (a linear one is an option) so that rare routes remain visible. Rules to reproduce:
+
+- **One count per ride and cell**: a long stop weighs no more than a pass. Cells of about 45 × 40 m, computed **once per ride during the sync** and kept in the database (`heat_cells`); the endpoint `heatmap` only reads, because a read path must not write.
+- **Draw each cell in the colour of its count, the most frequent on top** (sort by count). Do not add up blurred blobs and colour the sum: at low zoom neighbouring cells pile up and even a ride made once turns red.
+- The radius follows the zoom (in metres per pixel), with a small, medium and large option; buttons for the main area (cells used by at least a fifth of the rides of the busiest cell) and for all the history; a line that says how many rides pass under the mouse; the wheel scrolls the page until the user clicks the map.
+- **Older rides, only for the map:** the app does not import the history before the power meter, but the Garmin data export holds the older rides with GPS. Recover their tracks into the same cell table (`heat_cells`) without importing them as rides, so they do not enter the statistics, the lists or the calendar: match each FIT file to the ride by start time (within 10 minutes, a unique pairing), read the files in memory and never use the names inside the archive. Say how many come from the export.
+- Say how many rides, kilometres and which dates it covers, and that the tiles reveal only the area being viewed.
 
 ### 2.13 Ride detail
 **Five tabs inside the page** (not browser tabs and not separate addresses), in a bar under the sticky header so that it stays in view: *Overview* (KPI tiles, synchronised charts, the bike of the ride), *Route and climbs*, *Pedalling* (torque against cadence on the left, Power phase on the right, in two columns), *Zones and efforts* (power and heart-rate zones, best efforts, aerobic decoupling) and *Laps*. Only the active tab is rendered (the map needs to be visible when it is created); the chosen tab is remembered and stays when moving to the previous or next ride; arrow keys move between tabs. The point is to keep each tab within about one screen.

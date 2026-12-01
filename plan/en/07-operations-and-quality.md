@@ -7,7 +7,7 @@ FastAPI app served by Uvicorn on `127.0.0.1:<port>` (default 8765), the same pro
 **API conventions**
 
 - All data endpoints are `GET /api/...` and take `period` ∈ `all | 2y | 1y | 6m | 3m | 1m` (default `6m`); any other value → **HTTP 400**. Unknown ride → **404** with a message.
-- Endpoints: `meta, sync (GET/POST), overview, power, radar, ride/{id} (0 = latest), quadrant, decoupling, compare, recovery, correlations, climbs, equipment, nobike (rides to match), coach, quality, activities, bikes (CRUD), activities/{id}/bike, components (CRUD), pauses (GET/POST/DELETE)`.
+- Endpoints: `meta, sync (GET/POST), overview, power, radar, ride/{id} (0 = latest), quadrant, heatmap, decoupling, compare, recovery, correlations, climbs, equipment, nobike (rides to match), coach, quality, activities, bikes (CRUD), activities/{id}/bike, components (CRUD), pauses (GET/POST/DELETE)`.
 - **Every endpoint must return JSON.** Because a static-file catch-all route serves `index.html` for unknown paths, an endpoint that was deleted by mistake silently returns HTML and the page hangs on "Loading…". After **every** backend edit run a smoke test that calls every endpoint and parses the response as JSON.
 - Pydantic models for bodies; return `{ "ok": true }` for mutations; send the server's message in `detail` for 400s (the UI shows it).
 
